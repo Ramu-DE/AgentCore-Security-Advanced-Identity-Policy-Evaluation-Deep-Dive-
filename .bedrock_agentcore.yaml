@@ -1,0 +1,31 @@
+default_agent: origami_expeditions_1_5
+agents:
+  origami_expeditions_1_5:
+    name: origami_expeditions_1_5
+    entrypoint: /project/deploy-agentcore/agents/phase_1.py
+    platform: linux/arm64
+    container_runtime: none
+    aws:
+      execution_role: arn:aws:iam::471112795274:role/origami-expeditions-1.5
+      execution_role_auto_create: false
+      account: '471112795274'
+      region: us-east-1
+      ecr_repository: 471112795274.dkr.ecr.us-east-1.amazonaws.com/bedrock-agentcore-origami_expeditions_1_5
+      ecr_auto_create: false
+      network_configuration:
+        network_mode: PUBLIC
+      protocol_configuration:
+        server_protocol: HTTP
+      observability:
+        enabled: true
+    bedrock_agentcore:
+      agent_id: origami_expeditions_1_5-wB3HJIB3gR
+      agent_arn: arn:aws:bedrock-agentcore:us-east-1:471112795274:runtime/origami_expeditions_1_5-wB3HJIB3gR
+      agent_session_id: null
+    codebuild:
+      project_name: bedrock-agentcore-origami_expeditions_1_5-builder
+      execution_role: arn:aws:iam::471112795274:role/AmazonBedrockAgentCoreSDKCodeBuild-us-east-1-6e47c44a2c
+      source_bucket: bedrock-agentcore-codebuild-sources-471112795274-us-east-1
+    authorizer_configuration: null
+    request_header_configuration: null
+    oauth_configuration: null
